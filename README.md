@@ -1,10 +1,8 @@
 # CS340: AddressSanitizer replication
 
-Latest integration (19 November): [all received work for 9–15 November](reports/week-20261109/README.md) includes A PR #8, B PR #10 and C PR #9, with preserved author histories. C is an additional display draft; the two revised C Markdown outputs and final-report consolidation remain pending. The local 13 November synthesis and complete pairing CSV are now synchronized as historical owner materials.
+On November 19, the team integrated [the work received for November 9–15](reports/week-20261109/README.md), including A PR #8, B PR #10 and C PR #9, and preserved the authors’ commit histories. C is an additional display draft; the two revised C Markdown outputs and final-report consolidation remain pending. The local 13 November synthesis and complete pairing CSV are now synchronized as historical owner materials.
 
 Paper 8: **AddressSanitizer: A Fast Address Sanity Checker**, USENIX ATC 2012.
-
-Course handout and persistent handoff: [original requirements PDF](docs/course/2609_CS340_Research_Paper_Replication.pdf) and [requirements, dates and completed-extension evidence](docs/course/README.md). The presentation is tentatively December 1, 2026; this handout does not give a separate final-report deadline. The Stage 1 redzone single-factor extension is already complete (30 measured trials).
 
 Group repository: https://github.com/zxz-codes/CS340-AddressSanitizer-Replication
 
@@ -17,7 +15,32 @@ Group repository: https://github.com/zxz-codes/CS340-AddressSanitizer-Replicatio
 
 Reviewed roles and evidence are recorded in [group contributions](config/group-contributions-template.md). See the [submission integration index](reports/submissions-index.md) for all accepted PRs, individual deliverables and the latest acceptance checks.
 
-This project tests memory-error detection and measures ASan overhead on an open-source LLVM Olden subset. The instructor allowed an alternative because the institution has no SPEC CPU2006 license. This is a modern implementation on substitute workloads, not an exact reproduction of the SPEC result.
+This project tests memory-error detection and measures ASan overhead on open-source LLVM test-suite workloads, including Olden. The instructor allowed an alternative because the institution has no SPEC CPU2006 license. This is a modern implementation on substitute workloads, not an exact reproduction of the SPEC result.
+
+## Course milestones
+
+The course handout (*Research Paper Replication*, §§1 and 3) and Xuan Xie’s November 23 Moodle announcement specify the remaining submissions.
+
+| Date (2026) | Requirement |
+| --- | --- |
+| November 29 | GitHub weekly check at 23:59. |
+| December 6 | Final GitHub check at 23:59. Finalize the code and push the `v1.0` tag on the final commit. |
+| December 15 | Submit one English PDF per group via Moodle. Use the class section and group number from the official list, for example `EX2_Group12.pdf`. Late submissions are not accepted. |
+
+For each GitHub check, push at least one meaningful commit during that week. Each commit message must include the submitter’s student ID and full name.
+
+The course handout lists December 1 as the tentative presentation date. The Moodle assignment page is the reference for the December 15 upload cutoff.
+
+## Recorded results and evidence
+
+These are the fixed batches used by the stage reports. Each batch directory contains the raw logs and the recorded run status.
+
+| Stage | Results | Run records |
+| --- | --- | --- |
+| Stage 1, including the 30-trial redzone extension | [Results and extension](reports/Stage1_Results.md) | [Batch](records/stage1/20261025T072502Z-06ebb2/), [protocol](records/stage1/20261025T072502Z-06ebb2/protocol.json), [measurements](records/stage1/20261025T072502Z-06ebb2/measurements.csv), [summary](records/stage1/20261025T072502Z-06ebb2/summary.json), [SHA-256 manifest](records/stage1/20261025T072502Z-06ebb2/sha256-manifest.json) |
+| Stage 2, including the expanded workloads and large inputs | [Results and limitations](reports/stage2/results.md) | [Batch](records/stage2/20261105T142515Z-caf43a/), [protocol](records/stage2/20261105T142515Z-caf43a/protocol.json), [measurements](records/stage2/20261105T142515Z-caf43a/measurements.csv), [summary](records/stage2/20261105T142515Z-caf43a/summary.json), [SHA-256 manifest](records/stage2/20261105T142515Z-caf43a/sha256-manifest.json) |
+
+For checks already performed on these records, see the [Stage 1 verification record](records/setup/result-verification.json) and the [November 19 integration notes](reports/week-20261109/integration.md) with their [machine-readable verification results](reports/week-20261109/integration-verification.json). The [submission index](reports/submissions-index.md) links to the accepted reviews and analyses that feed into the final report.
 
 ## Requirements and setup
 
@@ -119,7 +142,7 @@ No upstream benchmark C source was modified. LLVM test-suite remains at its reco
 
 PERIOD is a previous topic. Its 1,417 files and preservation hashes are under `archive/PERIOD-20261025/`, excluded from the new submission. Two specifically identified, unused PERIOD images were removed; no global Docker prune was used. Ubuntu and its virtual disk were preserved. Windows VHDX compaction was not attempted.
 
-The group repository and four members are listed above. No individual role claims or final v1.0 tag are made at this stage. Before submitting, all four members must review the results, fill in their real contributions, and make meaningful commits from their own accounts with student ID and full name. Weekly checks occur Sunday at 23:59. Do not commit virtual disks, binary builds, credentials, files above 50 MB or the archived old project.
+Before final submission, each member must confirm their contributions against the Git history. Each member is responsible for substantive commits from their own account, with their student ID and full name in the message. Keep virtual disks, binary builds, credentials, files above 50 MB and the archived old project out of new commits.
 
 AI assistance covered setup, scripts, educational tests, experiment execution, analysis and report drafting. Experimental numbers come from saved local runs. Human member contributions must be confirmed separately.
 
