@@ -42,6 +42,24 @@ These are the fixed batches used by the stage reports. Each batch directory cont
 
 For checks already performed on these records, see the [Stage 1 verification record](records/setup/result-verification.json) and the [November 19 integration notes](reports/week-20261109/integration.md) with their [machine-readable verification results](reports/week-20261109/integration-verification.json). The [submission index](reports/submissions-index.md) links to the accepted reviews and analyses that feed into the final report.
 
+## Final repository verification
+
+On 5 December 2026, both saved experiment batches passed verification in an isolated repository snapshot based on [`be8e985`](https://github.com/zxz-codes/CS340-AddressSanitizer-Replication/commit/be8e985fd8f9cd7d50be1694a5d6a1c8f34cdac0). The 29 relative README links resolved, and the snapshot contained no files above the course's 50 MB limit.
+
+| Check | Verified results |
+| --- | --- |
+| Stage 1 | 372 file hashes, 45 correctness trials, 75 performance trials, 30 redzone-extension trials and 10 reference checks. |
+| Stage 2 | 2,263 file hashes, 45 correctness trials, 540 formal performance trials, 36 pilot trials, 72 warm-ups and 36 reference checks. The verifier also checked statistics, CSV/JSON consistency, execution order and saved output digests. |
+
+To repeat the checks on the committed records, run these commands from the root of a fresh or disposable checkout. They use Python 3 and the saved records. The Stage 1 verifier rewrites `records/setup/result-verification.json` in that checkout. The Stage 2 verifier is read-only.
+
+```sh
+python scripts/verify_results.py
+python scripts/verify_stage2.py
+```
+
+The verification used existing results. The measured batches and their manifests are unchanged. The final English report remains a separate Moodle submission.
+
 ## Requirements and setup
 
 Windows with WSL2 / Ubuntu 22.04 x86-64, or a native Ubuntu 22.04 x86-64 environment. The recorded machine allocates 6 GiB memory and 6 logical CPUs to WSL; measured processes use one pinned Linux CPU. Reserve approximately 2 GiB for the toolchain, checkout and builds, beyond the operating system. Network access is needed only for setup. No GPU, Docker or privileged container is required.
